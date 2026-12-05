@@ -14,7 +14,7 @@
 # architecture. The runtime is Ubuntu-based (17-jre-noble) because the
 # Temurin 17 Alpine image is published for amd64 only.
 
-FROM --platform=$BUILDPLATFORM maven:3.9-eclipse-temurin-17 AS build
+FROM --platform=$BUILDPLATFORM maven:3.10.0-eclipse-temurin-27 AS build
 WORKDIR /workspace
 COPY pom.xml .
 RUN --mount=type=cache,target=/root/.m2 mvn -B -q dependency:go-offline
